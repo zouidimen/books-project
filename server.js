@@ -3,6 +3,7 @@ const path = require("path");
 const connectDb = require("./config/db.js");
 const bookRoutes = require("./routes/bookRoutes.js");
 
+
 const app = express();
 connectDb();
 
@@ -10,9 +11,11 @@ app.use(express.static(path.join(__dirname, "assets")));
 
 app.set("view engine", "ejs");
 
-app.get("/", (req, res) => {
-  res.render("index");
-});
+// app.get("/", (req, res) => {
+//   res.render("index");
+// });
+app.use("/", bookRoutes);
+
 
 app.get("/about", (req, res) => {
   res.render("about");
@@ -25,7 +28,6 @@ app.get("/contact", (req, res) => {
 // app.get("/ourbooks", (req, res) => {
 //   res.render("ourbooks");
 // });
-
 app.use("/ourbooks", bookRoutes);
 
 app.get("/register", (req, res) => {
